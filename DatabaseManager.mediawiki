@@ -5,7 +5,7 @@ The name-element of the object is a string with the name of the column.
 The type-element is a string, that describes the type of the column (allowed are varchar, integer, text and timestamp).
 The default-element sets the default value of the column (allowed are current_time for timestamp and any integer for integer-columns).
 
-Please note: More default values will be implemented.
+'' Please note: More default values will be implemented. ''
 
 === WHERE-Pattern ===
 The WHERE-Array is an named array of objects. Each object describes one column of the table. The key of the array is the name of the column. The value is an object with the variable operator (allowed: = (default), <, >), the variable value, which is the data that should be compared with the database and the variable type (currently allowed are i for integer and s for string).
