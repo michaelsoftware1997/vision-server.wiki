@@ -1,0 +1,31 @@
+== General ==
+The config.json-file follows a special pattern. It's an json-Array, which has a key->value structure. The value is allowed to be a String, an Array or a boolean, which depends on the key.
+
+
+== Keys ==
+=== The name-Key [String] ===
+The name-key supports only a String as value. It's the name of the Plugin, which Vision will take instead of the Plugin-id, which is the name of the plugin-Folder (plg_<name of plugin>).
+
+=== The icon-Key ===
+The icon-key isn't necessary or supported. It's a placeholder for the information of define a Plugin-Icon. You only have to put a icon.png and an icon-colored.png File into the images-Folder of the Plugin and Vision uses it.
+
+=== The database-Key [Array] ===
+The database key defines the database/table structure that the plugin uses. The database will be created the first time a user opens the plugin. Currently every Plugin could only have one database (maybe this will change in the future). It follows the databaseManager-Pattern.
+
+=== The filesystem-Key [boolean] ===
+This key only say whether the plugin uses the filesystem (if not set, it's false). Vision use this key to include the Filesystem-Class and to manage the rights of the user.
+
+=== The offline-Key [Array] ===
+The offline key defines the Views that the Client (currently only the Android-Client) will download.
+
+'' Please note: It saves the View as it is. It doesn't reload the view until the user force it to reload. You shouldn't use php to generate these files. ''
+
+<nowiki>The value is an array of Arrays which defines the views and parameters that they should download [ [<name of view 1>,<name of parameter 1>],[<name of view 2>,<name of parameter 2>] ]. The parameters are optional, but has to be set to an empty String.</nowiki>
+
+=== The viewCache-Key [Array] ===
+It's value has the same structure as the value of the offline-Key, but it's used by the client (currently only Android) to save the view and replace spezial seperators with spezial data (e.g. save addnote and call addnote/<example>, which will use the saved data and replace the seperator for the commands with <example>)
+
+=== The tags-Key [Array] ===
+The value of the tags-Key is an Array which contains Strings or Arrays.
+The Strings are tags that are used for the whole plugin and calls the home-View.
+The arrays include the tag, the view and the parameter, for which the tag is used (e.g. ["how to create an example",["myview","example"]] will open when searched and clicked the view <myview> with the parameter <example>
