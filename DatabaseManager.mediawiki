@@ -1,0 +1,27 @@
+== Pattern ==
+=== table-Pattern ===
+The string that describes the database/table follows a simple pattern. It's a json-string, with an array as the root element. The elements in this array are json-objects. Every object describes a column of the table.
+The name-element of the object is a string with the name of the column.
+The type-element is a string, that describes the type of the column (allowed are varchar, integer, text and timestamp).
+The default-element sets the default value of the column (allowed are current_time for timestamp and any integer for integer-columns).
+
+Please note: More default values will be implemented.
+
+=== WHERE-Pattern ===
+The WHERE-Array is an named array of objects. Each object describes one column of the table. The key of the array is the name of the column. The value is an object with the variable operator (allowed: = (default), <, >), the variable value, which is the data that should be compared with the database and the variable type (currently allowed are i for integer and s for string).
+e.g.: WHERE test=123456 => array('test'=>array('value'=>123456, 'type'=>'i', 'operator'=>'='))
+
+== DatabaseManager in plugins ==
+The DatabaseManager can be accessed from plugins by using the variable $pluginManager->databaseManager.
+
+=== getValues() - Definition ===
+Allowed are 0, 1 or 2 parameters.
+
+=== getValues() ===
+Returns all rows that was inserted by the user. Returns an array which is numbered in the first dimension and has the values ordered by the column names in the second dimension (e.g. array([0]=>array('id'=>1, 'value'=>"example", 'custom'=>true),[1]=>array('id'=>5, 'value'=>"example5", 'custom'=>false)) )
+
+=== getValues($pArray) ===
+The same as getValues($pArray, 0). $pArray is an Array that describes the WHERE-Clause of the statement (WHERE-Pattern).
+
+=== getValues($pArray, $pLimit) ===
+$pArray is an Array that describes the WHERE-Clause of the statement (WHERE-Pattern). The parameter $pLimit defines how many rows will be returned.
