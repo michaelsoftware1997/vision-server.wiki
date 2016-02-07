@@ -10,7 +10,7 @@ The name-key supports only a String as value. It's the name of the Plugin, which
 The icon-key isn't necessary or supported. It's a placeholder for the information of define a Plugin-Icon. You only have to put a icon.png and an icon-colored.png File into the images-Folder of the Plugin and Vision uses it.
 
 === The database-Key [Array] ===
-The database key defines the database/table structure that the plugin uses. The database will be created the first time a user opens the plugin. Currently every Plugin could only have one database (maybe this will change in the future). It follows the databaseManager-Pattern.
+The database key defines the database/table structure that the plugin uses. The database will be created the first time a user opens the plugin. Currently every Plugin could only have one database (maybe this will change in the future). It follows the [[DatabaseManager|DatabaseManager-Pattern]].
 
 === The filesystem-Key [boolean] ===
 This key only say whether the plugin uses the filesystem (if not set, it's false). Vision use this key to include the Filesystem-Class and to manage the rights of the user.
